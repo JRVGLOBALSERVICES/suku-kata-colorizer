@@ -365,7 +365,7 @@
     <!-- Output -->
     <div class="output-section" id="outputSection">
       <div class="output-label" id="lblOutput" data-bm="📄 Hasil" data-en="📄 Output">📄 Hasil</div>
-      <div id="output"></div>
+      <div id="output" lang="ms"></div>
     </div>
 
     <!-- Stats -->
@@ -452,14 +452,9 @@
 
     function setLang(l) {
       lang = l;
+      document.documentElement.lang = l === 'bm' ? 'ms' : 'en';
       document.getElementById('btnBM').classList.toggle('active', l === 'bm');
       document.getElementById('btnEN').classList.toggle('active', l === 'en');
-
-      // Update all data-bm/data-en elements
-      document.querySelectorAll('[data-bm]').forEach(el => {
-        const val = el.getAttribute(`data-${l}`);
-        if (val !== null) el.textContent = val;
-      });
 
       // Update title (has HTML)
       document.getElementById('titleMain').innerHTML = i18n[l].titleMain;
@@ -478,12 +473,10 @@
       // Update footer
       document.getElementById('footerText').childNodes[0].textContent = i18n[l].footer + ' ';
 
-      // Update voice label if not playing
-      if (!isSpeaking) {
-        document.getElementById('voiceLabel').textContent = i18n[l].voiceRead;
-      }
+      document.getElementById('voiceLabel').textContent = t(isSpeaking ? 'voiceStop' : 'voiceRead');
 
       // Update mode buttons
+      document.getElementById('lblMode').textContent = t('modeLabel');
       document.getElementById('btnAuto').textContent = document.getElementById('btnAuto').getAttribute(`data-${l}`);
       document.getElementById('btnManual').textContent = document.getElementById('btnManual').getAttribute(`data-${l}`);
 
